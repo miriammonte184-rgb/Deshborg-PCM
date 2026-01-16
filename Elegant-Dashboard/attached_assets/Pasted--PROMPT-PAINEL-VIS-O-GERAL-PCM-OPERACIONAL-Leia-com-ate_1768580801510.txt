@@ -1,0 +1,196 @@
+🔴 PROMPT – PAINEL (VISÃO GERAL) – PCM OPERACIONAL
+
+Leia com atenção.
+Esta etapa é somente o PAINEL, reaproveitando o layout moderno já existente (gráficos, cards e visual).
+
+1️⃣ OBJETIVO DO PAINEL (VISÃO GERAL)
+
+O Painel deve servir para:
+
+Visualizar todas as OPs abertas
+
+Entender por setor o andamento das OPs
+
+Identificar falta de material dentro das OPs
+
+Ter visão rápida por data de entrega
+
+Acessar rapidamente os materiais apontados em cada OP
+
+Este painel não substitui o relatório de impressão.
+Ele é visual, analítico e operacional.
+
+2️⃣ FONTE DOS DADOS (IMPORTANTE)
+
+O painel deve usar somente:
+
+Dados do Plano de Produção
+
+Dados do SD4
+
+❌ Não usar dados fictícios
+❌ Não inventar métricas
+❌ Não inferir regras extras
+
+Tudo que aparece no painel deve existir no Plano ou no SD4.
+
+3️⃣ VISÃO GERAL – DISTRIBUIÇÃO DE OPs POR SETOR (GRÁFICO)
+
+Na aba Visão Geral, exibir um gráfico que mostre:
+
+Quantidade de OPs por SETOR
+
+Exemplo:
+
+Mobiliário
+
+Caldeiraria
+
+Montagem
+
+etc.
+
+📌 A origem do setor vem do Plano de Produção
+
+Este gráfico serve para entender:
+
+“Onde está concentrada a carga de produção”
+
+4️⃣ GRÁFICO POR DATA DE ENTREGA
+
+Criar um gráfico usando a coluna Entrega do Plano de Produção:
+
+Agrupar OPs por data de entrega
+
+Pode ser:
+
+Diário
+
+Semanal
+
+Mostrar volume de OPs a entregar
+
+Objetivo:
+
+“O que vence primeiro?”
+
+5️⃣ CARDS DE INDICADORES (REAPROVEITAR O DESIGN EXISTENTE)
+
+Reaproveitar os cards bonitos do layout.
+
+Cards sugeridos (mínimo 4):
+
+1️⃣ Total de OPs abertas
+2️⃣ Total de OPs com material faltante
+3️⃣ Total de materiais empenhados (SD4)
+4️⃣ Total de OPs por vencer (ex: próximas 7 dias)
+
+❗ Não precisa cálculo complexo
+❗ Apenas contagem e soma simples
+
+6️⃣ TABELA GERAL DE OPs (PARTE INFERIOR DO PAINEL)
+
+Na parte de baixo do painel, exibir uma tabela com:
+
+Colunas mínimas:
+
+OP
+
+Pedido
+
+Cliente (resumido)
+
+Setor
+
+Data de Entrega
+
+Status de Material (OK / Falta)
+
+🔍 Barra de Pesquisa (OBRIGATÓRIA)
+
+Campo de busca por OP
+
+Digitar a OP filtra a tabela em tempo real
+
+Comparação exata ou “começa com”
+
+7️⃣ INTERAÇÃO – CLIQUE NA OP (IMPORTANTE)
+
+Quando o usuário clicar em uma OP na tabela:
+
+Abrir abaixo (ou em modal):
+
+📋 Tabela de Materiais da OP
+
+Essa tabela deve mostrar todos os materiais apontados no SD4 para aquela OP:
+
+Colunas:
+
+Código do Material
+
+Descrição
+
+QTD_EMPENHO
+
+Estoque
+
+Status (OK / Falta)
+
+📌 Aqui é onde o PCM identifica falta de material dentro da OP.
+
+8️⃣ REGRA PARA IDENTIFICAR FALTA (SIMPLES)
+
+Se QTD_EMPENHO > ESTOQUE → Falta
+
+Se QTD_EMPENHO ≤ ESTOQUE → OK
+
+Sem regras adicionais.
+
+9️⃣ DESIGN DO PAINEL (OBRIGATÓRIO)
+
+Manter o estilo do painel mostrado na imagem:
+
+Moderno
+
+Corporativo
+
+Limpo
+
+Responsivo
+
+Cores suaves
+
+Cards com destaque visual
+
+Gráficos claros
+
+Adicionar mais 2 cards abaixo dos cards principais, mantendo harmonia visual.
+
+Nada poluído.
+
+🔴 O QUE NÃO FAZER
+
+❌ Não misturar lógica do relatório de impressão
+❌ Não alterar regras do Plano ou SD4
+❌ Não inventar métricas
+❌ Não salvar dados
+❌ Não criar ERP
+
+✅ RESULTADO FINAL ESPERADO
+
+Painel bonito
+
+Fácil de entender
+
+Mostra onde estão as OPs
+
+Mostra onde falta material
+
+Facilita a decisão do PCM
+
+Usa dados reais do Plano + SD4
+
+FRASE FINAL (PARA FECHAR O ESCOPO)
+
+“O painel é para visualizar e identificar problemas.
+O relatório é para imprimir.”

@@ -1,0 +1,179 @@
+1️⃣ OBJETIVO DO SD4
+
+O SD4 serve somente para:
+
+Consultar onde um material está apontado
+
+Identificar quais OPs utilizam esse material
+
+Calcular o total de empenho
+
+Facilitar a geração do relatório do Plano de Produção
+
+❗ O SD4 NÃO imprime sozinho
+❗ O SD4 NÃO cruza dados automaticamente
+❗ O SD4 NÃO altera o Plano
+
+Ele apenas apoia a decisão de quais OPs imprimir.
+
+2️⃣ ESTRUTURA DO SD4 (DADOS DE ENTRADA)
+
+O usuário cola o SD4 bruto (copiado do Excel) em um textarea.
+
+O texto contém colunas separadas por TAB, incluindo obrigatoriamente:
+
+PRODUTO
+ARRUMAR
+ARMAZEM
+DESCRICAO
+OP
+CONCATENA
+QTD_EMPENHO
+DATA DO PLANO
+DATA CORRIGIDA
+SEMANA
+Coluna1
+Coluna2
+Coluna3
+ESTOQUE
+PC
+DATA_PC
+STATUS
+
+
+⚠️ A ordem é fixa
+⚠️ Leitura por posição (TAB), não por nome
+
+3️⃣ FILTRO POR CÓDIGO DE MATERIAL (FUNÇÃO PRINCIPAL)
+Campo:
+
+Input simples:
+
+Código do Material
+
+Funcionamento:
+
+Usuário digita o código
+
+O sistema filtra o SD4
+
+Retorna todas as linhas onde ARRUMAR = código digitado
+
+4️⃣ REGRAS DE EXCLUSÃO (OBRIGATÓRIAS)
+
+Ignorar qualquer linha cujo STATUS seja:
+
+Comercial
+
+Expedição
+
+Logística
+
+Qualidade
+
+Finalizada
+
+N/D
+
+Essas OPs não entram na soma nem na lista.
+
+5️⃣ SOMA DE EMPENHO (REGRA CRÍTICA)
+
+O sistema deve somar a coluna QTD_EMPENHO, respeitando a origem do código da OP.
+
+Regra de negócio:
+
+OP começando com 03 → COZIL → SOMA
+
+OP começando com 04 → COZIL → SOMA
+
+OP começando com 05 → PROINOX → NÃO SOMA JUNTO
+
+Resultado esperado:
+
+Total COZIL = soma de OPs 03 + 04
+
+Total PROINOX = separado (ou apenas exibido, sem misturar)
+
+❗ Nunca misturar COZIL com PROINOX
+
+6️⃣ RESULTADO DA CONSULTA SD4 (TELA)
+
+Após digitar o código do material, exibir:
+
+🔹 Lista de OPs encontradas
+
+OP
+
+QTD_EMPENHO
+
+STATUS (para conferência)
+
+Origem (03/04 = Cozil, 05 = Proinox)
+
+🔹 Totais
+
+Total empenhado COZIL
+
+(Opcional) Total empenhado PROINOX
+
+7️⃣ GERAÇÃO DO RELATÓRIO (DUAS FORMAS – IMPORTANTE)
+
+O usuário pode gerar o relatório do Plano de Produção de duas maneiras:
+
+🅰️ Modo Automático (via SD4)
+
+Usuário consulta o SD4 pelo código do material
+
+O sistema lista as OPs válidas
+
+Botão:
+
+Usar estas OPs no Plano de Produção
+
+Ao clicar:
+
+Copiar automaticamente as OPs filtradas
+
+Preencher o campo de OPs do Plano
+
+Usuário clica em “Processar OPs” e imprime
+
+🅱️ Modo Manual (continua existindo)
+
+Usuário ignora o SD4
+
+Cola as OPs manualmente no campo do Plano
+
+Processa e imprime normalmente
+
+❗ Os dois modos devem coexistir
+❗ Um não elimina o outro
+
+8️⃣ O QUE O SISTEMA NÃO DEVE FAZER
+
+❌ Não cruzar SD4 com Plano automaticamente
+❌ Não inferir relações
+❌ Não alterar quantidades do Plano
+❌ Não salvar dados
+❌ Não usar banco
+❌ Não sincronizar
+
+Tudo é temporário e em memória, como antes.
+
+9️⃣ OBJETIVO FINAL DESTA ETAPA
+
+Saber onde o material está apontado
+
+Saber quanto está empenhado
+
+Saber quais OPs imprimir
+
+Reduzir erro humano
+
+Acelerar o PCM
+
+🔴 FRASE FINAL (PARA NÃO TER DESVIO)
+
+“O SD4 apenas filtra, soma e sugere OPs.
+Quem decide imprimir é o usuário.”

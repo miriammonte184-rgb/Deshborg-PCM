@@ -1,0 +1,236 @@
+Criar um sistema web moderno, rápido e profissional para o PCM que substitua o uso pesado do Excel exclusivamente na etapa de geração da “parte de trás” da solicitação de material.
+
+⚠️ Este sistema NÃO deve:
+
+Cruzar dados
+
+Inferir relações
+
+Criar lógica adicional
+
+Interpretar dados
+
+Ajustar layout automaticamente
+
+O sistema apenas lê texto bruto, filtra OPs e imprime.
+
+ESCOPO DESTA ETAPA
+
+Trabalhar somente com o Plano de Produção
+
+Tudo deve ficar dentro da aba “Configurações”
+
+O painel, gráficos e indicadores não devem ser alterados
+
+SD4 não entra nesta fase
+
+FUNCIONAMENTO GERAL
+
+O sistema terá 3 áreas fixas, simples e diretas.
+
+1️⃣ ÁREA DE DADOS – PLANO DE PRODUÇÃO
+Interface
+
+Um campo grande de texto (textarea)
+
+Sem upload de arquivo
+
+Sem CSV
+
+Sem validação estrutural
+
+Texto do rótulo (exatamente assim):
+
+Plano de Produção (cole aqui exatamente como vem do Excel)
+
+Comportamento
+
+O usuário cola o conteúdo exatamente como copiado do Excel
+
+O texto pode conter:
+
+Cabeçalho
+
+Muitas linhas
+
+Espaços
+
+Tabulações
+
+O sistema deve ler o texto bruto em memória
+
+Nenhum erro deve ser exibido
+
+Nenhuma limpeza automática deve ser feita
+
+2️⃣ ÁREA DE OPs – FILTRO LITERAL
+Interface
+
+Um campo de texto separado (textarea menor)
+
+Uma OP por linha
+
+Exemplo de entrada válida:
+03994190
+04723410
+04723411
+04726402
+04726404
+
+REGRA ABSOLUTA DE FILTRO (CRÍTICA)
+
+O sistema deve exibir somente as linhas do Plano de Produção em que:
+
+O valor da coluna OP
+
+Seja EXATAMENTE IGUAL a uma das OPs digitadas
+
+⚠️ Comparação obrigatória:
+
+String literal
+
+Não remover zeros à esquerda
+
+Não converter para número
+
+Não usar “contém”
+
+Não usar regex
+
+Não fazer aproximação
+
+Se a OP não existir no plano:
+
+Simplesmente não aparece
+
+Nenhuma mensagem de erro
+
+Nenhuma linha vazia
+
+3️⃣ VISUALIZAÇÃO + IMPRESSÃO (LAYOUT FIXO)
+Tabela exibida na tela
+
+A tabela deve ser idêntica à planilha atual do PCM.
+
+Ordem fixa das colunas (não alterar):
+
+Pedido
+
+OP
+
+Entrega Programada
+
+Entrega
+
+Cliente
+
+Cod_Produto
+
+Setor
+
+Descrição
+
+Observação
+
+Quantidade
+
+REGRAS DE IMPRESSÃO (OBRIGATÓRIAS)
+
+A visualização em tela DEVE SER IGUAL ao que será impresso.
+
+Configuração fixa:
+
+Papel: A4
+
+Orientação: Paisagem
+
+Margens: Fixas
+
+Largura de colunas: Fixa
+
+Altura de linha: Fixa
+
+Fonte: Similar ao Excel
+
+Nada de auto-resize
+
+⚠️ Usar obrigatoriamente:
+
+@media print
+
+@page
+
+O navegador não pode adaptar o layout automaticamente.
+
+DESIGN (REQUISITO IMPORTANTE)
+
+O sistema deve ter aparência de sistema corporativo profissional.
+
+Características obrigatórias:
+
+Visual moderno
+
+Layout limpo
+
+Cores neutras (cinza, azul, branco)
+
+Tipografia clara
+
+Botões bem definidos
+
+Nada com aparência amadora
+
+BOTÕES NECESSÁRIOS
+1️⃣ Processar OPs
+
+Lê o plano
+
+Filtra pelas OPs
+
+Exibe a tabela final
+
+2️⃣ Imprimir
+
+Deve chamar diretamente:
+
+window.print()
+
+
+❌ Não gerar PDF
+❌ Não abrir nova aba
+
+RESTRIÇÕES TÉCNICAS (OBRIGATÓRIAS)
+
+Não usar banco de dados
+
+Não usar Excel no backend
+
+Não usar bibliotecas pesadas
+
+Processamento somente em memória
+
+Sistema deve ser rápido mesmo com plano grande
+
+RESULTADO FINAL ESPERADO
+
+Usuário cola o Plano de Produção
+
+Cola as OPs
+
+Clica em Processar OPs
+
+Visualiza a “parte de trás” pronta
+
+Clica em Imprimir
+
+O papel sai exatamente como o PCM exige hoje
+
+REGRAS FINAIS (NÃO QUEBRAR)
+
+Não alterar regras
+
+Não criar lógica adicional
+
+Não inferir relações entre OPs
+
+Não adaptar layout automaticamente
